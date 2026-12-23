@@ -70,6 +70,9 @@ image alice straightteeth:
 image alice upset:
     "images/alice/alice_upset.png"
     zoom 0.5
+image alice malfoy:
+    "images/alice/alice_malfoy.png"
+    zoom 0.5
 
 image simone seacreature:
     "images/simone/simone_seacreature.png"
@@ -88,6 +91,12 @@ image simone shame:
 image simone decline:
     "images/simone/simone_decline.png"
     zoom 0.5
+image simone ok:
+    "images/simone/simone_ok.png"
+    zoom 0.5
+image simone scared:
+    "images/simone/simone_scared.png"
+    zoom 0.5
 
 # endings
 default persistent.ending_sleepy = False
@@ -99,6 +108,7 @@ default persistent.ending_pentagon = False
 
 label start:
     scene black
+    play sound "hipoopy.mp3"
     $ intro_card = VBox(
         Transform("images/simone/sim1.png", xalign=0.5, zoom=0.5, size=(400,400)),
         Text("a sim1 production", xalign=0.5, size=28, colour="#ffffff"),
@@ -129,8 +139,8 @@ label start:
     a "IM GONNA BE LATE FOR SCHOOL!!!!!!!!"
 
     window hide
-    #play sound "stumble.mp3"
-    #queue sound "stumble.mp3"
+    play sound "stumble.mp3"
+    queue sound "stumble.mp3"
     pause 0.2
 
     show alice jumpscare at center:
@@ -223,10 +233,11 @@ label start:
             "get on with your school day":
                 $ yawns = 99
 
+#sleepy empath ending
     if yawns == 5:
+        show alice hungry at left
         play sound "loudyawn.mp3"
         a "YAAAAAAWNNNNNNNNNNNN"
-        pause 1
         scene black with fade
         "your eyelids are heavy af and slam shut"
         s "yo YO ALICE ALICE"
@@ -243,32 +254,47 @@ label start:
         a "my head..."
         a "where,,,am i..?what happened"
         show alice disgust at left
+        play sound "audio/alicenoises/ahhhh.mp3"
         a "ITS NIGHT???"
-        a "WHAT THE FUCK"
+        a "WHAT"
 
         show simone apauled at right with moveinright
-        s "ALICE"
-        show simone shame
-        s "youre awake"
-        s "what the hell happened why did you keep yawning at me"
+        s "ALICE!!!!!!!!!!!"
+        s "youre awake!!!"
+        show simone seacreature at right
+        s "what happened why did you keep yawning at me"
+        show alice malfoy at left
+        play sound "alicenoises/hooohoooo.mp3"
         a "thats how you know im not a cycle path"
         a "im not a psychopath because i yawn at people"
         a "its true trust me im an empath"
-        s "ok dork well you empath slept through the school day"
-        s "you missed all the awesome hot sex you couldve been having with all the guys that had crushes on you"
+        show alice disapointed at left
+        stop sound
+        s "ok dork well you managed to sleep through the entire school day"
+        s "you missed out all the awesome hot sexy hunks you couldve been romancing"
         show alice cry
         a "FUCK"
         show alice disapointed
         a "cant i just talk to them tomorrow"
+        show simone smile
         s "nah today was your only chance"
         s "nice one dingbat"
-        show alice cry
+        show alice disgust
         a "FUCKKKKKKK!!!!!!!!!!!!!!!"
-        # Add your persistent unlock and ending screen here!
+
+        scene black with fade
+        play sound "audio/music/wahwaaahh.mp3"
+        centered "{size=+20}you got the sleepy empath ending\nnice one idiot{/size}" with dissolve
+
+        return
 
     else:
+        play sound "schoolbell.mp3"
+        pause 1
+        show alice ponder at left
         a "guh! thats the warning bell!!!"
         a "we better get to class brudda"
+        show simone ok at right
         s "you right"
 
     return

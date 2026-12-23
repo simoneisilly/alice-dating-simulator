@@ -1779,7 +1779,7 @@ screen ending_popup(ending_name):
         vbox:
             spacing 5
             xalign 0.5
-            text _("ENDING UNLOCKED!") size 24 color "#ffd700" xalign 0.5
+            text _("ending unlocked") size 24 color "#0f62c6" xalign 0.5
             text _(ending_name) size 20 color "#ffffff" xalign 0.5
 
     timer 4.0 action Hide("ending_popup")
