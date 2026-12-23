@@ -113,10 +113,12 @@ label start:
     show alice jumpscare at center
     play sound "door.mp3" volume 2
     a "OH MY GOD"
+    play sound "audio/alicenoises/ahhhh.mp3"
     a "IM GONNA BE LATE FOR SCHOOL!!!!!!!!"
 
     window hide
-    play sound "stumble.mp3" loop
+    #play sound "stumble.mp3"
+    #queue sound "stumble.mp3"
     pause 0.2
 
     show alice jumpscare at center:
@@ -140,6 +142,34 @@ label start:
 
     scene front
     show alice jumpscare at left with moveinleft
+    pause 0.3
+    show alice listen
+    a "phew i made it"
+    a "it sure wouldve been a cowabummer if i was late..."
+    show alice cutie
+    a "KYAHH~!!!"
+    show alice autistic at left
+    play sound "brickslide.mp3"
+    pause 0.1
+    show simone seacreature at right with moveinright
+    pause 0.3
+
+    play sound "hipoopy.mp3"
+    s "hi alice!!!!1"
+    show alice autistic at left
+    show simone smile at right
+    s "its me,,, youre good friend simome oulete"
+    show alice ponder at left
+    show simone smile at right
+    play sound "audio/alicenoises/hello.mp3"
+    a "hello simtwo ovulate."
+    s "something is different about today"
+    s "its almost like..."
+    pause 0.2
+    show simone
+    s "LOVE is in the air."
+    play sound "audio/alicenoises/meow1.mp3"
+    a "oh gee wililkers... BAKA!"
 
 
 
