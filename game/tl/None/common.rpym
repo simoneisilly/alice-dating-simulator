@@ -511,7 +511,7 @@ translate None strings:
 
     # renpy/common/00gui.rpy:452
     old "Are you sure you want to quit?"
-    new "Are you sure you want to quit?"
+    new "if you leave you have to start over,, are you sure you want to quit?"
 
     # renpy/common/00gui.rpy:453
     old "Are you sure you want to return to the main menu?\nThis will lose unsaved progress."
@@ -871,11 +871,11 @@ translate None strings:
 
     # renpy/common/00sync.rpy:433
     old "Yes"
-    new "Yes"
+    new "yah end ts"
 
     # renpy/common/00sync.rpy:434
     old "No"
-    new "No"
+    new "nah im lazy lul"
 
     # renpy/common/00sync.rpy:457
     old "Enter Sync ID"

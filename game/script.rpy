@@ -1,12 +1,15 @@
-﻿# The script of the game goes in this file.
-
-# Declare characters used by this game. The color argument colorizes the
-# name of the character.
+﻿#character initializations
 
 define e = Character("Eileen")
 
 
-# The game starts here.
+# endings
+default persistent.ending_sleepy = False
+default persistent.ending_lonely = False
+default persistent.ending_love = False
+default persistent.ending_triangle = False
+default persistent.ending_square = False
+default persistent.ending_pentagon = False
 
 label start:
 

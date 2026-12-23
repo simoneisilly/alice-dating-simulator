@@ -307,7 +307,7 @@ screen navigation():
 
             textbutton _("Save") action ShowMenu("save")
 
-        textbutton _("Load") action ShowMenu("load")
+        textbutton _("endings") action ShowMenu("endings")
 
         textbutton _("Preferences") action ShowMenu("preferences")
 
@@ -1619,3 +1619,146 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 900
+
+screen endings():
+    tag menu
+    default hovered_ending = None
+
+    use game_menu(_("endings"), scroll="viewport"):
+
+        grid 3 3:
+            spacing 30
+
+            #sleepy ending
+            if persistent.ending_sleepy:
+                vbox:
+                    spacing 10
+                    add "images/ending_sleepy.png" size (400, 220)
+                    text _("sleepy empath ending")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "sleepy")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "sleepy":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 1") color "#888888"
+
+            #lonely ending
+            if persistent.ending_lonely:
+                vbox:
+                    spacing 10
+                    add "images/ending_lonely.png" size (400, 220)
+                    text _("lonely loser ending")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "lonely")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "lonely":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 2") color "#888888"
+            
+            #love ending
+            if persistent.ending_love:
+                vbox:
+                    spacing 10
+                    add "images/ending_love.png" size (400, 220)
+                    text _("awww so cute ending")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "love")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "love":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 3") color "#888888"
+
+            #triangle ending
+            if persistent.ending_triangle:
+                vbox:
+                    spacing 10
+                    add "images/ending_triangle.png" size (400, 220)
+                    text _("love triangle ending")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "triangle")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "triangle":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 4") color "#888888"
+
+            #square ending
+            if persistent.ending_square:
+                vbox:
+                    spacing 10
+                    add "images/ending_square.png" size (400, 220)
+                    text _("love square ending?")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "square")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "square":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 5") color "#888888"
+
+            #pentagon ending
+            if persistent.ending_pentagon:
+                vbox:
+                    spacing 10
+                    add "images/ending_pentagon.png" size (400, 220)
+                    text _("love pentagon ending")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "pentagon")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "pentagon":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 6") color "#888888"
+
+
