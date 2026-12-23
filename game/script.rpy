@@ -70,11 +70,23 @@ image alice straightteeth:
 image alice upset:
     "images/alice/alice_upset.png"
     zoom 0.5
+
 image simone seacreature:
     "images/simone/simone_seacreature.png"
     zoom 0.5
 image simone smile:
     "images/simone/simone_smile.png"
+    zoom 0.5
+image simone apauled:
+    "images/simone/simone_apauled.png"
+    zoom 0.5
+image simone consider:
+    "images/simone/simone_consider.png"
+image simone shame:
+    "images/simone/simone_shame.png"
+    zoom 0.5
+image simone decline:
+    "images/simone/simone_decline.png"
     zoom 0.5
 
 # endings
@@ -163,14 +175,100 @@ label start:
     show simone smile at right
     play sound "audio/alicenoises/hello.mp3"
     a "hello simtwo ovulate."
+    show simone consider at right:
+        xalign 0.999
     s "something is different about today"
     s "its almost like..."
-    pause 0.2
-    show simone
+    show simone seacreature at right
+    play sound "audio/music/carelesswhisper.mp3"
+    pause 2
     s "LOVE is in the air."
+    show alice pog at left
     play sound "audio/alicenoises/meow1.mp3"
     a "oh gee wililkers... BAKA!"
+    menu:
+        a "..."
 
+        "ask anyone likes me":
+            a "you dont think..."
+            a "anyone has a big crush on LITTLE OL ME do you??????"
+            s "hmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+            s "not that i know of lmao"
+            s "but hey its a new day,, go out and meet some people maybe that'll change things"
+            s "go make a good not first impression since weve met these people before"
 
+        "act nonchalant and tuff":
+            a "heh,"
+            a "i DONT care"
+            a "im too alpha to be tied down to some chump"
+            s "OKAYY"
+            s "playing hardball huh"
+            s "i see i see..."
+            s "well theres some single fellas and fellettes here at shitstain high,"
+            s "just incase youre on the prowl"
+
+    # Both choices automatically merge right here!
+    $ yawns = 0
+
+    while yawns < 5:
+        play sound "bigyawn.mp3"
+        menu:
+            s "yaaaaaaawn"
+
+            "yawn back":
+                a "yaaaawn"
+                play sound "smallyawn.mp3"
+                $ yawns += 1
+
+            "get on with your school day":
+                $ yawns = 99
+
+    if yawns == 5:
+        play sound "loudyawn.mp3"
+        a "YAAAAAAWNNNNNNNNNNNN"
+        pause 1
+        scene black with fade
+        "your eyelids are heavy af and slam shut"
+        s "yo YO ALICE ALICE"
+        play sound "wham.mp3" volume 3
+        "you conk the fuck out and collapse to the floor"
+        play sound "sleep.mp3"
+        pause 5
+        scene frontnight with fade
+        $ persistent.ending_sleepy = True
+        show screen ending_popup("sleepy empath ending")
+        play sound "achievement.mp3"
+        show alice straightteeth at left
+        a "oughhhh"
+        a "my head..."
+        a "where,,,am i..?what happened"
+        show alice disgust at left
+        a "ITS NIGHT???"
+        a "WHAT THE FUCK"
+
+        show simone apauled at right with moveinright
+        s "ALICE"
+        show simone shame
+        s "youre awake"
+        s "what the hell happened why did you keep yawning at me"
+        a "thats how you know im not a cycle path"
+        a "im not a psychopath because i yawn at people"
+        a "its true trust me im an empath"
+        s "ok dork well you empath slept through the school day"
+        s "you missed all the awesome hot sex you couldve been having with all the guys that had crushes on you"
+        show alice cry
+        a "FUCK"
+        show alice disapointed
+        a "cant i just talk to them tomorrow"
+        s "nah today was your only chance"
+        s "nice one dingbat"
+        show alice cry
+        a "FUCKKKKKKK!!!!!!!!!!!!!!!"
+        # Add your persistent unlock and ending screen here!
+
+    else:
+        a "guh! thats the warning bell!!!"
+        a "we better get to class brudda"
+        s "you right"
 
     return

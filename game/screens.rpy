@@ -1633,7 +1633,7 @@ screen endings():
             if persistent.ending_sleepy:
                 vbox:
                     spacing 10
-                    add "images/ending_sleepy.png" size (400, 220)
+                    add "images/endings/ending_sleepy.png" size (400, 220)
                     text _("sleepy empath ending")
             else:
                 button:
@@ -1760,5 +1760,28 @@ screen endings():
                             text _("its locked moron") color "#cccccc"
                         else:
                             text _("locked ending 6") color "#888888"
+
+transform ending_popup_fade:
+    alpha 0.0
+    linear 0.5 alpha 1.0
+    pause 3.0
+    linear 0.5 alpha 0.0
+
+screen ending_popup(ending_name):
+    zorder 100
+
+    frame at ending_popup_fade:
+        xalign 0.5
+        yalign 0.1
+        padding (30, 15)
+        background Solid("#000000cc")
+
+        vbox:
+            spacing 5
+            xalign 0.5
+            text _("ENDING UNLOCKED!") size 24 color "#ffd700" xalign 0.5
+            text _(ending_name) size 20 color "#ffffff" xalign 0.5
+
+    timer 4.0 action Hide("ending_popup")
 
 
