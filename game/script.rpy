@@ -105,10 +105,10 @@ default persistent.ending_love = False
 default persistent.ending_triangle = False
 default persistent.ending_square = False
 default persistent.ending_pentagon = False
+default persistent.ending_slimed = False
 
 label start:
     scene black
-    play sound "hipoopy.mp3"
     $ intro_card = VBox(
         Transform("images/simone/sim1.png", xalign=0.5, zoom=0.5, size=(400,400)),
         Text("a sim1 production", xalign=0.5, size=28, colour="#ffffff"),
@@ -169,6 +169,7 @@ label start:
     a "phew i made it"
     a "it sure wouldve been a cowabummer if i was late..."
     show alice cutie
+    play sound "alicenoises/myeahyeah.mp3"
     a "KYAHH~!!!"
     show alice autistic at left
     play sound "brickslide.mp3"
@@ -201,21 +202,29 @@ label start:
 
         "ask anyone likes me":
             a "you dont think..."
+            show alice cutie
+            play sound "alicenoises/myeaahh.mp3"
             a "anyone has a big crush on LITTLE OL ME do you??????"
+            show alice stern
             s "hmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
             s "not that i know of lmao"
             s "but hey its a new day,, go out and meet some people maybe that'll change things"
             s "go make a good not first impression since weve met these people before"
 
         "act nonchalant and tuff":
+            show alice malfoy
             a "heh,"
+            show alice bwahh
             a "i DONT care"
             a "im too alpha to be tied down to some chump"
+            show simone ok
             s "OKAYY"
+            show simone smile
             s "playing hardball huh"
             s "i see i see..."
             s "well theres some single fellas and fellettes here at shitstain high,"
             s "just incase youre on the prowl"
+            show alice listen
 
     # Both choices automatically merge right here!
     $ yawns = 0
@@ -240,6 +249,7 @@ label start:
         a "YAAAAAAWNNNNNNNNNNNN"
         scene black with fade
         "your eyelids are heavy af and slam shut"
+        play sound "alice.mp3"
         s "yo YO ALICE ALICE"
         play sound "wham.mp3" volume 3
         "you conk the fuck out and collapse to the floor"
@@ -259,6 +269,7 @@ label start:
         a "WHAT"
 
         show simone apauled at right with moveinright
+        play sound "alice.mp3"
         s "ALICE!!!!!!!!!!!"
         s "youre awake!!!"
         show simone seacreature at right
@@ -270,14 +281,16 @@ label start:
         a "its true trust me im an empath"
         show alice disapointed at left
         stop sound
+        show simone scared
         s "ok dork well you managed to sleep through the entire school day"
+        show simone smile
         s "you missed out all the awesome hot sexy hunks you couldve been romancing"
         show alice cry
         a "FUCK"
         show alice disapointed
         a "cant i just talk to them tomorrow"
-        show simone smile
         s "nah today was your only chance"
+        s "they all became transfer students and trasferred lol"
         s "nice one dingbat"
         show alice disgust
         a "FUCKKKKKKK!!!!!!!!!!!!!!!"
@@ -296,5 +309,19 @@ label start:
         a "we better get to class brudda"
         show simone ok at right
         s "you right"
+        hide simone
+        hide alice
+        with moveouttop
+        pause 0.5
+
+    scene hallway1
+    show alice ponder at left with moveinbottom
+    pause 0.3
+    show alice lunge
+    a "where did sonome go???"
+    show alice eyeroll
+    a "ugh,, that baka..."
+    a "i guess ill go in alone..!"
+
 
     return

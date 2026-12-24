@@ -309,7 +309,7 @@ screen navigation():
 
         textbutton _("endings") action ShowMenu("endings")
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+        textbutton _("preferences") action ShowMenu("preferences")
 
         if _in_replay:
 
@@ -734,7 +734,7 @@ screen preferences():
 
     tag menu
 
-    use game_menu(_("Preferences"), scroll="viewport"):
+    use game_menu(_("preferences"), scroll="viewport"):
 
         vbox:
 
@@ -1760,6 +1760,28 @@ screen endings():
                             text _("its locked moron") color "#cccccc"
                         else:
                             text _("locked ending 6") color "#888888"
+            
+            #slimed ending
+            if persistent.ending_pentagon:
+                vbox:
+                    spacing 10
+                    add "images/ending_slimed.png" size (400, 220)
+                    text _("slimed out ending")
+            else:
+                button:
+                    action NullAction()
+                    hovered SetScreenVariable("hovered_ending", "slimed")
+                    unhovered SetScreenVariable("hovered_ending", None)
+                    padding (0, 0)
+                    background None
+
+                    vbox:
+                        spacing 10
+                        add Solid("#000000") xysize (400, 220)
+                        if hovered_ending == "pentagon":
+                            text _("its locked moron") color "#cccccc"
+                        else:
+                            text _("locked ending 7") color "#888888"
 
 transform ending_popup_fade:
     alpha 0.0
