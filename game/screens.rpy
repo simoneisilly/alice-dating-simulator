@@ -1761,8 +1761,8 @@ screen endings():
                         else:
                             text _("locked ending 6") color "#888888"
             
-            #slimed ending
-            if persistent.ending_pentagon:
+            #detention ending
+            if persistent.ending_detention:
                 vbox:
                     spacing 10
                     add "images/ending_slimed.png" size (400, 220)
@@ -1770,7 +1770,7 @@ screen endings():
             else:
                 button:
                     action NullAction()
-                    hovered SetScreenVariable("hovered_ending", "slimed")
+                    hovered SetScreenVariable("hovered_ending", "detention")
                     unhovered SetScreenVariable("hovered_ending", None)
                     padding (0, 0)
                     background None
@@ -1778,7 +1778,7 @@ screen endings():
                     vbox:
                         spacing 10
                         add Solid("#000000") xysize (400, 220)
-                        if hovered_ending == "pentagon":
+                        if hovered_ending == "detention":
                             text _("its locked moron") color "#cccccc"
                         else:
                             text _("locked ending 7") color "#888888"

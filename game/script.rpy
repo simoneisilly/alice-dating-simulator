@@ -2,6 +2,9 @@
 define a = Character("licey")
 define s = Character("seemone")
 define m = Character("maheeva")
+define z = Character("zheewee")
+
+define nw = Character("nightwing")
 
 #image scaling
 image alice autistic:
@@ -98,6 +101,8 @@ image simone scared:
     "images/simone/simone_scared.png"
     zoom 0.5
 
+
+
 # endings
 default persistent.ending_sleepy = False
 default persistent.ending_lonely = False
@@ -105,7 +110,16 @@ default persistent.ending_love = False
 default persistent.ending_triangle = False
 default persistent.ending_square = False
 default persistent.ending_pentagon = False
-default persistent.ending_slimed = False
+default persistent.ending_detention = False
+
+#affection
+default squid_points = 0
+default meat_points = 0
+default grime_points = 0
+default drive_points = 0
+
+#affection points are how much a bachelor likes you
+#0 is neutral, >1 means they like you, <1 means they HAAATE you!!!!!!!!!
 
 label start:
     scene black
@@ -315,13 +329,57 @@ label start:
         pause 0.5
 
     scene hallway1
-    show alice ponder at left with moveinbottom
+    show alice ponder at center with moveinbottom
     pause 0.3
     show alice lunge
     a "where did sonome go???"
     show alice eyeroll
     a "ugh,, that baka..."
     a "i guess ill go in alone..!"
+    show alice ponder
+    a "theres still some time before class,"
+    a "i think i will..."
+    
+#first encounter branch
+    menu:
+        "go to the library":
+            a "heh, yeah! ill go to the library!!"
+            a "you know what they say,"
+            a "a book a day keeps the"
+            a "..."
+            a "bedbugs away"
+            return
+
+        "go to the theatrium":
+            a "ill go to the theatrium!"
+            a "ill practice my acting before class, heh.."
+            a "ROMEO ROMEO"
+            a "still got it"
+            return
+
+        "go to the fountain outside":
+            a "i know i just got here"
+            a "but mama NEEDS some fresh air ASAP!!!"
+            show alice intruiged
+            a "#breathedat"
+
+            scene outsidefountain
+            show alice cutie at left with moveinbottom
+            pause 1.0
+            "the water GURGLES and GALOSHES cutely"
+            show alice joyful
+            a "THIS WATER IS SO SUGOIIII!!!!!!!!!!"
+            play sound "alicenoises/meow1.mp3"
+            a "nya"
+            pause 2.0
+            show nightwing at right with moveinright
+            "a man nonchalantly appears next to you"
+            show alice awkward
+            nw "who are you why are you making all that racket"
+            #menu:
+                #"AHHHH"
+
+
 
 
     return
